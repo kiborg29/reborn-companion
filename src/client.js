@@ -26,6 +26,7 @@ class Client {
   configure(config) {
     this.generation++;
     this.actions=config?.allow_game_actions===true;
+    this.autoFree=config?.auto_start_free_mode===true;
     this.memory=config?.game_memory===true;
     this.pulse();
   }
@@ -84,6 +85,7 @@ class Client {
     peer.ack++;
     if(peer.ack===0) {
       peer.session=match[1];
+      peer.autoFreeSupported=result?.auto_free_start===true;
       this.send(peer);
     } else if(this.pending?.sent===peer.ack) {
       if(result.error==="busy") result.message="Игра занята или открыто меню. Поручение не выполнено.";
@@ -95,6 +97,8 @@ class Client {
     return true;
   }
   send(peer,fields=[]) {
+    // Older game modules accept only the original six-field heartbeat.
+    if(!fields.length && peer.autoFreeSupported) fields=[+this.autoFree];
     const body=[peer.session,peer.id,++peer.seq,Date.now(),+this.actions,+this.memory,...fields].join("|");
     peer.socket.write(tag(peer.key,"client|"+body).toString("base64")+"|"+body+"\n");
   }

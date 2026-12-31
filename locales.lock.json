@@ -2,6 +2,7 @@
   "locales": {
     "ru": {
       "config.allow_game_actions": "f235e34b9305",
+      "config.auto_start_free_mode": "53a2bc81a15d",
       "config.game_memory": "95481fd69068",
       "config.homecoming_voice": "f2a15646b1f6",
       "config.remember_order_chat": "81f9c6ffa4dd",

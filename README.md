@@ -2,14 +2,15 @@
 
 An unofficial Astra plugin for **single-player Valheim Reborn on Windows x64**. Commands are designed for Russian conversations. The plugin lets Astra check her bag, follow you, gather resources, manage supplies and help in combat. It can also keep a separate journal for each Viking.
 
-**Requires the separate Reborn Companion game mod.** Plugin 0.4.1 targets RebornCompanion.dll 0.4.0 and the matching game-side setup. The Workshop package contains only the Astra plugin. The game, modpack, game loader, DLL, avatar integration, animation pack and pairing key are separate. If you do not already have the matching test setup, wait for the game-side installer. This preview has been tested with a simulated Astra host and a separate Valheim test world. Full Workshop installation and voice interaction are pending.
+**Requires the separate Reborn Companion game mod.** Plugin 0.4.2 targets RebornCompanion.dll 0.4.1. With game module 0.4.0, automatic startup is unavailable and stopping work can still leave Astra following you. The Workshop package contains only the Astra plugin. The game, modpack, game loader, DLL, avatar integration, animation pack and pairing key are separate. If you do not already have the matching test setup, wait for the game-side installer. The Workshop voice test used plugin 0.4.1 with game module 0.4.0. Version 0.4.2 still needs a live voice test.
 
 ## First use
 
 1. Use one matching game mod and one plugin. Keep the old development bridge disabled. Keep Astra's normal plugin security settings.
 2. With the game-side setup paired under the same Windows account, load a solo world. Ask «Что у тебя в сумке?» or «Сколько до ночи?».
 3. To let Astra change inventory, fight, craft or work on her own, enable game actions in plugin settings. For example, ask «Возьми грубый лук в руки». Throwing spears and taking them back from your bag are separate choices. If a name is ambiguous, give the exact item name.
-4. «Останови работу» interrupts the current task. The free mode setting can remain on while new jobs are paused. If the game loses contact during an order, check the result in game before issuing it again.
+4. Automatic free mode is optional and off by default. It requires game actions. With both switches on, Astra starts once per solo world visit when ready. Turning off automatic startup leaves a running mode alone. An explicit mode choice takes priority until the next visit.
+5. «Стой здесь» or «Стой на месте» asks Astra to wait. «За мной» resumes following. An emergency stop («Останови работу») also pauses new jobs. After this, use «За мной» and «Включи свободный режим» to resume work. If the game loses contact during an order, check the result in game before issuing it again.
 
 ## Permissions and data
 

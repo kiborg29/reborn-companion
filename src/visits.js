@@ -8,7 +8,7 @@ const {Conversation}=require("./conversation");
 
 const firstOrders=new Set(["reborn_move","reborn_fight","reborn_gather","reborn_deliver",
   "reborn_craft","reborn_give","reborn_take","reborn_repair_own","reborn_trip_prepare"]);
-const defaults={allow_game_actions:false,game_memory:false,remember_order_chat:false,
+const defaults={allow_game_actions:false,auto_start_free_mode:false,game_memory:false,remember_order_chat:false,
   homecoming_voice:false,trail_voice:false,trail_minutes:5,talkativeness:"natural"};
 const refuse=error=>JSON.stringify({ok:false,error});
 

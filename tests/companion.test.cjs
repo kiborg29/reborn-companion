@@ -50,7 +50,15 @@ test("SDK registration and denials without access to Astra or a real game", asyn
       assert.equal(reply.success,true,reply.error);
       return JSON.parse(reply.result);
     };
-    assert.deepEqual(await result("bridge_status"),{connected:false,actions_allowed:false,game_memory:false});
+    assert.deepEqual(await result("bridge_status"),{connected:false,actions_allowed:false,game_memory:false,
+      auto_start_free_mode:false,auto_start_supported:false});
+    await bridge.unary("OnConfigChanged",{configJson:JSON.stringify({auto_start_free_mode:true})});
+    const status=await result("bridge_status");
+    assert(status.auto_start_free_mode && !status.actions_allowed && !status.auto_start_supported);
+    const tools=await bridge.listTools();
+    const move=tools.find(t=>t.name==="reborn_move");
+    assert.match(move.description,/стой здесь.*стой на месте.*to=stay/);
+    assert.match(tools.find(t=>t.name==="reborn_stop").description,/reborn_move.*doing=stay/);
     assert.equal((await result("memory")).error,"memory_disabled");
     assert.equal((await result("initiative",{action:"status"})).error,"memory_disabled");
     assert.equal((await result("fight",{order:"guard"})).error,"guard_not_requested");

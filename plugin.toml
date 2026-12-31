@@ -1,7 +1,7 @@
 [plugin]
 id = "reborn-companion"
 name = "Reborn Companion for Valheim"
-version = "0.4.1"
+version = "0.4.2"
 description = "Astra gathers supplies and fights alongside you in solo play. Requires a separate unofficial Windows mod. Astra may send game data and optional journal summaries to your AI provider."
 author = "Reborn Companion contributors"
 license = "MIT"
@@ -23,6 +23,11 @@ schema = """
       "type": "boolean",
       "default": false,
       "title": "$config.allow_game_actions"
+    },
+    "auto_start_free_mode": {
+      "type": "boolean",
+      "default": false,
+      "title": "$config.auto_start_free_mode"
     },
     "game_memory": {
       "type": "boolean",
