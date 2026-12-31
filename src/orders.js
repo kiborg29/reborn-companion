@@ -85,8 +85,55 @@ class Dispatch {
       if(this.input.confirm!==true) return {ok:false,error:"confirmation_required"};
       args={...args,confirm:true};
     }
+    // Limit repeated rejected writes, never replay a successful action. Drop the
+    // cached refusal when a rule changes, the link changes, or the window elapses.
+    const craft=op==="free_mode" && ["set","set_default"].includes(args.craft_action);
+    const blocked=this.blockedCraft;
+    const key=craft && JSON.stringify([this.sessionGeneration,this.client.generation,
+      args.craft_action,args.craft_chest?.toLowerCase(),args.craft_item]);
+    const parameters=craft && JSON.stringify(args);
+    if(craft && blocked?.key===key && Date.now()<blocked.until &&
+       (blocked.reply.error!=="bad_args" || blocked.parameters===parameters)) return blocked.reply;
     const data=await this.request(op,args,!simple.has(op));
-    return data.error ? {ok:false,error:data.error} : {ok:true,data};
+    if(!data.error) {
+      if(op==="free_mode" || op==="warehouse" || op==="stash_name") this.blockedCraft=null;
+      if(["gather","deliver","stash_deposit","stash_withdraw","trip_top_up","craft"].includes(op) &&
+         (data.started===true || (data.queued===true && op==="craft"))) {
+        data.completion_confirmed=false;
+        data.next_check="reborn_work_status";
+        const state=data.queued===true ? "Задание в очереди." : "Задание принято.";
+        data.message=state+" Результат проверь позже через reborn_work_status, без повторного запуска.";
+      }
+      return {ok:true,data};
+    }
+    const reply={ok:false,error:data.error};
+    const hints={
+      intake_required:"Сначала нужен общий приёмник добычи. Предложи игроку выбрать ящик. Не назначай его самостоятельно.",
+      intake_unavailable:"Привязанный приёмник сейчас недоступен. Проверь его состояние через reborn_home_reach.",
+      intake_too_far:"Игрок за пределами домашнего радиуса общего приёмника. Проверь расстояние до приёмника.",
+      chest_handle_required:"Это тип ящика. Вызови reborn_stash_list и уточни номер cN. При неоднозначности спроси игрока.",
+      no_way:"Не смогла подойти к цели."
+    };
+    if(Object.hasOwn(hints,data.error)) {
+      reply.message=hints[data.error];
+      reply.retryable=false;
+    }
+    if(craft && ["craft_resource_conflict","craft_intake_conflict","bad_args"].includes(data.error)) {
+      reply.retryable=false;
+      reply.message=data.error==="craft_resource_conflict"
+        ? "Сундук уже назначен складом сырья. Нужен отдельный сундук продукции."
+        : data.error==="craft_intake_conflict" ? "Общий приёмник нельзя назначить складом продукции."
+        : "Правило не принято. Проверь приёмник, склад продукции и пороги.";
+      reply.message+=" Не повторяй запрос. Не меняй назначения без просьбы игрока.";
+      this.blockedCraft={key,parameters,until:Date.now()+15000,reply};
+    }
+    if(op==="gather" && data.error==="unknown_target") {
+      reply.retryable=false;
+      reply.message="В игре не найден доступный источник ресурса. Не повторяй поиск по другому названию.";
+    }
+    if(["warehouse","stash_name","stash_deposit","stash_withdraw","deliver"].includes(op) && data.error==="too_far")
+      reply.message="Ящик за пределами радиуса дома. Проверь расстояние до игрока или Астры через reborn_stash_list.";
+    return reply;
   }
   async run(name,spec,args,items){
     if(this.input) throw new LocalError("Дождись ответа на предыдущее поручение.");
@@ -100,6 +147,8 @@ class Dispatch {
         const error=await items.refresh(this);
         if(error) return JSON.stringify(error);
       }
+      // Older game modules used 20 when the model omitted the quantity.
+      if((name==="gather" || name==="deliver") && args.amount===undefined) args={...args,amount:1};
       const raw=await spec.run(args);
       const value=JSON.parse(raw);
       if(value.error==="outcome_unknown") value.message="Ответ потерян. Проверь результат в игре. Не повторяй автоматически.";

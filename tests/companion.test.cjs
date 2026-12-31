@@ -58,7 +58,10 @@ test("SDK registration and denials without access to Astra or a real game", asyn
     const tools=await bridge.listTools();
     const move=tools.find(t=>t.name==="reborn_move");
     assert.match(move.description,/стой здесь.*стой на месте.*to=stay/);
-    assert.match(tools.find(t=>t.name==="reborn_stop").description,/reborn_move.*doing=stay/);
+    assert.match(move.description,/doing=stay/);
+    const stop=tools.find(t=>t.name==="reborn_stop");
+    assert.match(stop.description,/reborn_move.*doing=stay/);
+    assert.match(stop.description,/intent=emergency.*intent=stay/);
     assert.equal((await result("memory")).error,"memory_disabled");
     assert.equal((await result("initiative",{action:"status"})).error,"memory_disabled");
     assert.equal((await result("fight",{order:"guard"})).error,"guard_not_requested");

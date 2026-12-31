@@ -1,6 +1,6 @@
 # Building the Windows plugin
 
-This tree contains the Astra plugin for Windows x64. The separate game mod talks to it over the paired local v2 pipe. This is plugin 0.4.2 for RebornCompanion.dll 0.4.1. The old 0.4.0 game module uses its original heartbeat without the optional startup setting. There is no game code or installer in this repository.
+This tree contains the Astra plugin for Windows x64. The separate game mod talks to it over the paired local v2 pipe. This is plugin 0.4.2 for RebornCompanion.dll 0.4.2. The old 0.4.0 game module uses its original heartbeat without the optional startup setting. There is no game code or installer in this repository.
 
 ## Local build
 
