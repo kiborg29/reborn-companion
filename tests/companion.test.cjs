@@ -16,6 +16,8 @@ const schema = JSON.parse(manifest.split('"""')[1]);
 test("English and Russian cards match the settings and describe data sharing", () => {
   const en = JSON.parse(read("locales/en.json"));
   const ru = JSON.parse(read("locales/ru.json"));
+  assert.equal(en["listing.name"],"Valheim Reborn for Astra");
+  assert.equal(ru["listing.name"],en["listing.name"]);
   assert.equal(en["listing.name"],manifest.match(/^name = "(.+)"$/m)[1]);
   assert.equal(en["listing.description"],manifest.match(/^description = "(.+)"$/m)[1]);
   assert.match(en["listing.description"], /AI provider/);

@@ -1,6 +1,6 @@
 [plugin]
 id = "reborn-companion"
-name = "Reborn Companion for Valheim"
+name = "Valheim Reborn for Astra"
 version = "0.4.2"
 description = "Astra gathers supplies and fights alongside you in solo play. Requires a separate unofficial Windows mod. Astra may send game data and optional journal summaries to your AI provider."
 author = "Reborn Companion contributors"

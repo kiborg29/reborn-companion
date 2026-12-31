@@ -1,8 +1,12 @@
-# Reborn Companion for Valheim
+# Valheim Reborn for Astra
 
 An unofficial Astra plugin for **single-player Valheim Reborn on Windows x64**. Commands are designed for Russian conversations. The plugin lets Astra check her bag, follow you, gather resources, manage supplies and help in combat. It can also keep a separate journal for each Viking.
 
 **Requires the separate Reborn Companion game mod.** Plugin 0.4.2 targets RebornCompanion.dll 0.4.2. With game module 0.4.0, automatic startup is unavailable and stopping work can still leave Astra following you. The Workshop package contains only the Astra plugin. The game, modpack, game loader, DLL, avatar integration, animation pack and pairing key are separate. If you do not already have the matching test setup, wait for the game-side installer. The Workshop voice test used plugin 0.4.1 with game module 0.4.0. Version 0.4.2 still needs a live voice test.
+
+This is the same plugin as Reborn Companion for Valheim (ID `reborn-companion`). Keep your existing pairing when updating. The game module was tested in a live world with the 0.4.1 Workshop plugin. The new plugin has been tested with a simulated host.
+
+**Known issues in game module 0.4.2** — Astra can walk through a closed door on the way to an item. She may also overlook a stone dropped by the player and report a missing pickaxe. Check the result of a pickup before repeating it.
 
 ## First use
 
@@ -23,6 +27,10 @@ An unofficial Astra plugin for **single-player Valheim Reborn on Windows x64**. 
 - The plugin runs with your Windows user privileges. The local channel authenticates messages and does not encrypt them. Keep the pairing key private. Never include keys, saves or chat logs in issue reports.
 
 ## По-русски
+
+Valheim Reborn for Astra — новое название плагина «Спутница для Valheim Reborn». Идентификатор `reborn-companion` сохранён. При обновлении оставьте действующую привязку. Игровой модуль 0.4.2 проверен в мире с плагином 0.4.1 из Мастерской. Плагин 0.4.2 прошёл проверку на стенде.
+
+**Известные проблемы игрового модуля 0.4.2.** При подборе предмета Астра может пройти сквозь закрытую дверь. Иногда она пропускает выброшенный игроком камень и сообщает об отсутствии кирки. Перед повтором поручения проверьте результат.
 
 **Это дополнение для Astra требует отдельного мода для одиночной игры в Valheim Reborn на Windows x64.** Мастерская устанавливает только плагин. Если у вас ещё нет совместимой игровой части и настроенного подключения, дождитесь установщика. Сохраняйте обычные настройки безопасности Astra. Запускайте только один мост.
 

@@ -1,12 +1,12 @@
 {
-  "listing.name": "Reborn Companion for Valheim",
-  "listing.description": "Astra gathers supplies and fights alongside you in solo play. Requires a separate unofficial Windows mod. Astra may send game data and optional journal summaries to your AI provider.",
   "config.allow_game_actions": "Allow combat, inventory changes, map pins, production and autonomous work in a solo world",
   "config.auto_start_free_mode": "Start free mode automatically in a solo world when game actions are allowed",
   "config.game_memory": "Keep a local journal and chat binding per Viking, with separate world histories",
-  "config.remember_order_chat": "With memory on, bind the chat of the first accepted order",
   "config.homecoming_voice": "Allow Astra to start conversations in the bound chat on returning home",
-  "config.trail_voice": "Also allow conversations during quiet travel",
+  "config.remember_order_chat": "With memory on, bind the chat of the first accepted order",
+  "config.talkativeness": "Talkativeness",
   "config.trail_minutes": "Minimum minutes between travel conversations",
-  "config.talkativeness": "Talkativeness"
+  "config.trail_voice": "Also allow conversations during quiet travel",
+  "listing.description": "Astra gathers supplies and fights alongside you in solo play. Requires a separate unofficial Windows mod. Astra may send game data and optional journal summaries to your AI provider.",
+  "listing.name": "Valheim Reborn for Astra"
 }
