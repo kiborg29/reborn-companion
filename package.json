@@ -1,0 +1,19 @@
+{
+  "name": "reborn-companion",
+  "version": "0.4.1",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "bun build src/index.js --target=node --format=cjs --define=__dirname=runtimeDirectory --banner=\"const runtimeDirectory=__dirname;\" --outfile=dist/index.js",
+    "test": "node --test tests/companion.test.cjs",
+    "bundle": "node tools/package.cjs",
+    "notices": "node tools/notices.cjs"
+  },
+  "dependencies": {
+    "astra-plugin-sdk": "0.7.5"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

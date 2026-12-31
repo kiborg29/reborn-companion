@@ -1,0 +1,79 @@
+[plugin]
+id = "reborn-companion"
+name = "Reborn Companion for Valheim"
+version = "0.4.1"
+description = "Astra gathers supplies and fights alongside you in solo play. Requires a separate unofficial Windows mod. Astra may send game data and optional journal summaries to your AI provider."
+author = "Reborn Companion contributors"
+license = "MIT"
+
+[entry]
+command = "node"
+args = ["dist/index.js"]
+runtimes = ["node"]
+
+[capabilities]
+tools = true
+
+[config]
+schema = """
+{
+  "type": "object",
+  "properties": {
+    "allow_game_actions": {
+      "type": "boolean",
+      "default": false,
+      "title": "$config.allow_game_actions"
+    },
+    "game_memory": {
+      "type": "boolean",
+      "default": false,
+      "title": "$config.game_memory"
+    },
+    "remember_order_chat": {
+      "type": "boolean",
+      "default": false,
+      "title": "$config.remember_order_chat"
+    },
+    "homecoming_voice": {
+      "type": "boolean",
+      "default": false,
+      "title": "$config.homecoming_voice"
+    },
+    "trail_voice": {
+      "type": "boolean",
+      "default": false,
+      "title": "$config.trail_voice"
+    },
+    "trail_minutes": {
+      "type": "integer",
+      "default": 5,
+      "minimum": 5,
+      "maximum": 60,
+      "title": "$config.trail_minutes"
+    },
+    "talkativeness": {
+      "type": "string",
+      "enum": [
+        "quiet",
+        "calm",
+        "natural",
+        "talkative"
+      ],
+      "default": "natural",
+      "title": "$config.talkativeness"
+    }
+  }
+}
+"""
+
+[permissions]
+subscribe_events = { types = ["state_changed"], reason = "Wait until Astra is idle before speaking. Only activity state is requested." }
+send_chat_message = { reason = "Start optional conversations at home or on a trip in the bound chat." }
+
+[platform]
+os = ["windows"]
+arch = ["x86_64"]
+
+[bundle]
+schema = "astra.bundle/2"
+target = "noarch"

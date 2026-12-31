@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+*.astraplugin
+*.astrapack
+*.dll
+*.exe
+*.log
+*.key
+.env
+.env.*
+*.tmp
+coverage/
+.reborn-workshop-*/

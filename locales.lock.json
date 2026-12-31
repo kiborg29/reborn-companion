@@ -1,0 +1,17 @@
+{
+  "locales": {
+    "ru": {
+      "config.allow_game_actions": "f235e34b9305",
+      "config.game_memory": "95481fd69068",
+      "config.homecoming_voice": "f2a15646b1f6",
+      "config.remember_order_chat": "81f9c6ffa4dd",
+      "config.talkativeness": "d2ae213bbddb",
+      "config.trail_minutes": "8c734eeec810",
+      "config.trail_voice": "5007cc068047",
+      "listing.description": "c5f7fb246f4f",
+      "listing.name": "fbd45cabf518"
+    }
+  },
+  "schema": "astra.plugin.locales/1",
+  "source": "en"
+}
